@@ -1024,6 +1024,7 @@ function TabRankingAcoes({ acoes }) {
               <Th k="ticker">Ticker</Th>
               <Th k="nome_empresa">Nome</Th>
               <Th k="preco_atual">Preço</Th>
+              <Th k="preco_compra">PM</Th>
               <Th k="variacao_dia">Var. Dia</Th>
               <Th k="pl">P/L</Th>
               <Th k="pvp">P/VP</Th>
@@ -1051,6 +1052,7 @@ function TabRankingAcoes({ acoes }) {
                   <td style={{padding:'10px 12px',fontWeight:700,color:'#1A1A2E'}}>{a.ticker}</td>
                   <td style={{padding:'10px 12px',color:'#4A5568',maxWidth:160,overflow:'hidden',textOverflow:'ellipsis',whiteSpace:'nowrap'}}>{a.nome_empresa||'—'}</td>
                   <td style={{padding:'10px 12px',fontWeight:600,color:'#1A1A2E'}}>{a.preco_atual?fmt.brl(a.preco_atual):'—'}</td>
+                  <td style={{padding:'10px 12px',color:'#4A5568'}}>{a.preco_compra?fmt.brl(a.preco_compra):'—'}</td>
                   <td style={{padding:'10px 12px',fontWeight:600,color:vd>0?'#16A34A':vd<0?'#DC2626':'#4A5568'}}>
                     {a.variacao_dia!=null?`${vd>0?'+':''}${vd.toFixed(2)}%`:'—'}
                   </td>

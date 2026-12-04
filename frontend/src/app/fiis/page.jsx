@@ -1567,9 +1567,8 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
     const live = cotacoes[f.ticker] || {};
     const vd   = live.variacao_dia ?? f.variacao_dia;
     const preco = live.preco_atual ?? f.preco_atual;
-    const dyM   = f.preco_atual > 0 && f.dividendo_mensal > 0 ? (f.dividendo_mensal / f.preco_atual) * 100 : null;
-    const dyA   = resumoGeral?.[f.ticker]?.totalAno > 0 && f.preco_atual > 0
-      ? (resumoGeral[f.ticker].totalAno / f.preco_atual) * 100 : null;
+    const dyM   = f.dy_mensal != null ? Number(f.dy_mensal) : null;
+    const dyA   = f.dy_anual  != null ? Number(f.dy_anual)  : null;
     return { ...f, vd, preco, dyM, dyA };
   });
 
@@ -1600,11 +1599,12 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
               <Th k="ticker" label="Ticker" />
               <Th k="score" label="Score" right />
               <Th k="preco" label="Preço" right />
+              <Th k="preco_compra" label="PM" right />
               <Th k="vd" label="Var. Dia" right />
               <Th k="dyM" label="DY Mensal" right />
               <Th k="dyA" label="DY Anual" right />
               <Th k="pvp" label="P/VP" right />
-              <Th k="volume_diario" label="Volume" right />
+              <Th k="volume_financeiro" label="Volume" right />
               <Th k="patrimonio_liquido" label="Patrimônio" right />
             </tr>
           </thead>
@@ -1630,6 +1630,7 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
                     }}>{f.score ?? 0}/4</span>
                   </td>
                   <td style={{padding:'10px 12px',textAlign:'right',fontWeight:600}}>{f.preco ? fmt.brl(f.preco) : '—'}</td>
+                  <td style={{padding:'10px 12px',textAlign:'right',color:'#4A5568'}}>{f.preco_compra ? fmt.brl(f.preco_compra) : '—'}</td>
                   <td style={{padding:'10px 12px',textAlign:'right',fontWeight:600,color:vdColor}}>
                     {f.vd != null ? `${f.vd >= 0 ? '+' : ''}${fmt.pct(f.vd)}` : '—'}
                     {cotacoes[f.ticker] && <span style={{fontSize:9,marginLeft:2,opacity:0.6}}>●</span>}
@@ -1644,7 +1645,7 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
                     {f.pvp ? fmt.num(f.pvp) : '—'}
                   </td>
                   <td style={{padding:'10px 12px',textAlign:'right',color:'#4A5568'}}>
-                    {f.volume_diario ? fmt.abrev(f.volume_diario) : '—'}
+                    {f.volume_financeiro ? fmt.abrev(f.volume_financeiro) : '—'}
                   </td>
                   <td style={{padding:'10px 12px',textAlign:'right',color:'#4A5568'}}>
                     {f.patrimonio_liquido ? fmt.abrev(f.patrimonio_liquido) : '—'}
