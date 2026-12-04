@@ -1606,6 +1606,7 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
               <Th k="pvp" label="P/VP" right />
               <Th k="volume_financeiro" label="Volume" right />
               <Th k="patrimonio_liquido" label="Patrimônio" right />
+              <th style={{padding:'10px 12px',fontSize:11,fontWeight:700,color:'#8896A8',textTransform:'uppercase',letterSpacing:'0.05em',background:'#F8FAFC',borderBottom:'2px solid #E8ECF0',textAlign:'left'}}>Decisão</th>
             </tr>
           </thead>
           <tbody>
@@ -1649,6 +1650,9 @@ function TabRanking({ fiis, cotacoes, resumoGeral }) {
                   </td>
                   <td style={{padding:'10px 12px',textAlign:'right',color:'#4A5568'}}>
                     {f.patrimonio_liquido ? fmt.abrev(f.patrimonio_liquido) : '—'}
+                  </td>
+                  <td style={{padding:'10px 12px'}}>
+                    <span className={badgeDecisao(f.decisao)}>{f.decisao || '—'}</span>
                   </td>
                 </tr>
               );

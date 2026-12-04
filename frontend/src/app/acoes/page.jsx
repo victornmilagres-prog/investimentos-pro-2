@@ -1042,8 +1042,7 @@ function TabRankingAcoes({ acoes }) {
               const pct = mx > 0 ? sc / mx : 0;
               const badgeColor = pct >= 0.75 ? '#16A34A' : pct >= 0.5 ? '#D97706' : '#DC2626';
               const vd  = Number(a.variacao_dia || 0);
-              const dec = (a.decisao || a.classificacao || '—').toUpperCase();
-              const decColor = dec === 'COMPRAR' ? '#16A34A' : dec === 'VENDER' ? '#DC2626' : '#D97706';
+              const dec = a.decisao || a.classificacao || '—';
               return (
                 <tr key={a.ticker} style={{borderBottom:'1px solid #F0F2F5',transition:'background 0.1s'}}
                   onMouseEnter={e=>e.currentTarget.style.background='#F8FAFF'}
@@ -1068,7 +1067,7 @@ function TabRankingAcoes({ acoes }) {
                     </span>
                   </td>
                   <td style={{padding:'10px 12px'}}>
-                    <span style={{fontSize:12,fontWeight:700,color:decColor}}>{dec}</span>
+                    <span className={badgeDecisao(dec)}>{dec}</span>
                   </td>
                 </tr>
               );
